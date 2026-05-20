@@ -7,6 +7,10 @@ import com.pessoas.core.ports.PessoaRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
 @AllArgsConstructor
 @Service
 public class PessoaService {
@@ -20,13 +24,32 @@ public class PessoaService {
 
         PessoaEntity pessoa = new PessoaEntity();
         pessoa.setNome(request.getNome());
-        pessoa.setCep(request.getCpf());
+        pessoa.setCpf(request.getCpf());
         pessoa.setEmail(request.getEmail());
         pessoa.setTelefone(request.getTelefone());
         pessoa.setDataNascimento(request.getDataNascimento());
+        pessoa.setCep(request.getCep());
+        pessoa.setLogradouro(request.getLogradouro());
+        pessoa.setNumero(request.getNumero());
+        pessoa.setComplemento(request.getComplemento());
+        pessoa.setBairro(request.getBairro());
+        pessoa.setCidade(request.getCidade());
+        pessoa.setEstado(request.getEstado());
         pessoa.setAtivo(true);
 
         PessoaEntity salvo = repository.save(pessoa);
         return new PessoaResponse(salvo);
+    }
+
+    public List<PessoaEntity> buscarTodos() {
+        return repository.findAll();
+    }
+
+    public Optional<PessoaEntity> buscarPessoa(UUID id) {
+        return repository.findById(id);
+    }
+
+    public void deletarPessoa(UUID id) {
+        repository.deleteById(id);
     }
 }
